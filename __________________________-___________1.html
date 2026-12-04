@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>آزمون‌یار - بانک سؤالات و مدیریت</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "on-primary-fixed-variant": "#3f465c",
+              "on-error-container": "#93000a",
+              "outline-variant": "#c6c6cd",
+              "on-tertiary": "#ffffff",
+              "inverse-on-surface": "#eff1f3",
+              "on-tertiary-fixed": "#002113",
+              "on-tertiary-fixed-variant": "#005236",
+              "tertiary-fixed-dim": "#4edea3",
+              "secondary": "#0051d5",
+              "on-surface-variant": "#45464d",
+              "surface-tint": "#565e74",
+              "inverse-surface": "#2d3133",
+              "surface-container-highest": "#e0e3e5",
+              "surface-container-high": "#e6e8ea",
+              "secondary-container": "#316bf3",
+              "inverse-primary": "#bec6e0",
+              "primary-fixed": "#dae2fd",
+              "surface-container-lowest": "#ffffff",
+              "secondary-fixed": "#dbe1ff",
+              "tertiary-fixed": "#6ffbbe",
+              "primary-fixed-dim": "#bec6e0",
+              "on-primary-container": "#7c839b",
+              "surface-container": "#eceef0",
+              "tertiary-container": "#002113",
+              "surface-dim": "#d8dadc",
+              "secondary-fixed-dim": "#b4c5ff",
+              "primary-container": "#131b2e",
+              "primary": "#000000",
+              "background": "#f7f9fb",
+              "on-secondary-container": "#fefcff",
+              "on-secondary-fixed-variant": "#003ea8",
+              "on-surface": "#191c1e",
+              "on-secondary": "#ffffff",
+              "error-container": "#ffdad6",
+              "surface-variant": "#e0e3e5",
+              "surface": "#f7f9fb",
+              "on-primary": "#ffffff",
+              "tertiary": "#000000",
+              "on-tertiary-container": "#009668",
+              "error": "#ba1a1a",
+              "on-secondary-fixed": "#00174b",
+              "on-primary-fixed": "#131b2e",
+              "surface-bright": "#f7f9fb",
+              "surface-container-low": "#f2f4f6",
+              "outline": "#76777d",
+              "on-background": "#191c1e",
+              "on-error": "#ffffff"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "space-sm": "8px",
+              "space-lg": "24px",
+              "space-xl": "32px",
+              "gutter": "24px",
+              "space-md": "16px",
+              "margin": "32px",
+              "space-xs": "4px"
+            },
+            "fontFamily": {
+              "body-sm": ["Vazirmatn"],
+              "headline-xl": ["Vazirmatn"],
+              "headline-lg": ["Vazirmatn"],
+              "label-lg": ["Vazirmatn"],
+              "label-md": ["Vazirmatn"],
+              "body-lg": ["Vazirmatn"],
+              "headline-md": ["Vazirmatn"],
+              "label-sm": ["Vazirmatn"],
+              "body-md": ["Vazirmatn"]
+            },
+            "fontSize": {
+              "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+              "headline-xl": ["32px", { "lineHeight": "48px", "fontWeight": "700" }],
+              "headline-lg": ["24px", { "lineHeight": "36px", "fontWeight": "700" }],
+              "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+              "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+              "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+              "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+              "label-sm": ["10px", { "lineHeight": "14px", "fontWeight": "500" }],
+              "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      body {
+        font-family: 'Vazirmatn', sans-serif;
+      }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-inverse-surface shadow-sm sticky top-0 z-50 w-full">
+<div class="flex justify-between items-center w-full px-gutter py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface" onclick="toggleSidebar()">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-md text-headline-md text-primary dark:text-inverse-primary">آزمون‌یار</span>
+</div>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-all duration-200 font-label-lg" href="#">ورود مدیر</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-all duration-200 font-label-lg" href="#">ورود معلم</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-all duration-200 font-label-lg" href="#">ورود دانش‌آموز</a>
+</div>
+<div>
+<button class="bg-secondary text-on-secondary px-4 py-2 rounded-lg font-label-lg hover:bg-secondary-container transition-all duration-200 flex items-center gap-2">
+<span class="material-symbols-outlined">add</span>
+<span>شروع آزمون</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Layout with Sidebar -->
+<div class="flex-1 flex max-w-7xl mx-auto w-full">
+<!-- Sidebar -->
+<aside class="fixed inset-y-0 right-0 z-40 w-64 bg-surface-container-low border-l border-outline-variant transform translate-x-full md:translate-x-0 md:static transition-transform duration-300 flex flex-col justify-between p-space-lg" id="sidebar">
+<div class="flex flex-col gap-6">
+<div class="flex items-center justify-between md:hidden">
+<span class="font-headline-md text-primary">منوی مدیریت</span>
+<button class="text-on-surface" onclick="toggleSidebar()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex items-center gap-3 pb-4 border-b border-outline-variant">
+<div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-headline-md">م</div>
+<div>
+<h4 class="font-label-lg text-on-surface">مدیر سیستم</h4>
+<span class="font-body-sm text-on-surface-variant">دبیرستان نمونه دولتی</span>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container font-label-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>داشبورد</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary-container text-on-primary font-label-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">quiz</span>
+<span>بانک سؤالات</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container font-label-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span>مدیریت آزمون‌ها</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container font-label-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>دانش‌آموزان و معلمان</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container font-label-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>گزارش‌ها و نتایج</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container font-label-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>تنظیمات سیستم</span>
+</a>
+</nav>
+</div>
+<div class="pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-error hover:bg-error-container font-label-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>خروج از حساب</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-gutter flex flex-col gap-6 overflow-x-hidden">
+<!-- Header & Action Buttons -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-surface p-space-lg rounded-xl shadow-sm">
+<div>
+<h1 class="font-headline-lg text-on-surface">بانک سؤالات جامع</h1>
+<p class="font-body-md text-on-surface-variant mt-1">مدیریت، ایجاد، و دسته‌بندی سؤالات پایه‌های هفتم، هشتم و نهم</p>
+</div>
+<div class="flex items-center gap-3 flex-wrap">
+<button class="bg-secondary text-on-secondary px-4 py-2.5 rounded-lg font-label-lg flex items-center gap-2 hover:bg-secondary-container transition-all shadow-sm" onclick="openModal()">
+<span class="material-symbols-outlined">add_circle</span>
+<span>افزودن سؤال جدید</span>
+</button>
+<button class="bg-surface-container-high text-on-surface px-4 py-2.5 rounded-lg font-label-lg flex items-center gap-2 hover:bg-surface-dim transition-all">
+<span class="material-symbols-outlined">download</span>
+<span>خروجی اکسل/PDF</span>
+</button>
+</div>
+</div>
+<!-- Filters & Advanced Search -->
+<div class="bg-surface p-space-lg rounded-xl shadow-sm flex flex-col gap-4">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Base Filter -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-on-surface-variant">پایه تحصیلی</label>
+<select class="rounded-lg border-outline-variant bg-surface-container-low text-on-surface py-2 px-3 font-body-md focus:border-secondary focus:ring-secondary">
+<option value="">همه پایه‌ها</option>
+<option value="7">پایه هفتم</option>
+<option value="8">پایه هشتم</option>
+<option value="9">پایه نهم</option>
+</select>
+</div>
+<!-- Subject Filter -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-on-surface-variant">موضوع درسی</label>
+<select class="rounded-lg border-outline-variant bg-surface-container-low text-on-surface py-2 px-3 font-body-md focus:border-secondary focus:ring-secondary">
+<option value="">همه درس‌ها</option>
+<option value="math">ریاضی</option>
+<option value="science">علوم تجربی</option>
+<option value="literature">ادبیات فارسی</option>
+<option value="english">زبان انگلیسی</option>
+<option value="arabic">عربی</option>
+</select>
+</div>
+<!-- Question Type Filter -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-on-surface-variant">نوع سؤال</label>
+<select class="rounded-lg border-outline-variant bg-surface-container-low text-on-surface py-2 px-3 font-body-md focus:border-secondary focus:ring-secondary">
+<option value="">انواع سؤالات</option>
+<option value="mcq">چهارگزینه‌ای</option>
+<option value="descriptive">تشریحی</option>
+<option value="tf">صحیح / غلط</option>
+<option value="short">کوتاه‌پاسخ</option>
+</select>
+</div>
+<!-- Search Input -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-on-surface-variant">جستجو در متن</label>
+<div class="relative">
+<input class="w-full rounded-lg border-outline-variant bg-surface-container-low text-on-surface py-2 pr-9 pl-3 font-body-md focus:border-secondary focus:ring-secondary" placeholder="کلیدواژه یا متن سؤال..." type="text"/>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-on-surface-variant text-xl">search</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+<span class="font-body-sm text-on-surface-variant">نمایش ۱ تا ۶ از کل ۴۲۸ سؤال</span>
+<div class="flex items-center gap-2">
+<button class="text-secondary font-label-md hover:underline">بازنشانی فیلترها</button>
+</div>
+</div>
+</div>
+<!-- Questions Table / Grid -->
+<div class="bg-surface rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-right border-collapse">
+<thead>
+<tr class="bg-surface-container-high text-on-surface font-label-lg border-b border-outline-variant">
+<th class="p-4">متن سؤال</th>
+<th class="p-4">پایه و درس</th>
+<th class="p-4">نوع سؤال</th>
+<th class="p-4">طراح</th>
+<th class="p-4">نمره</th>
+<th class="p-4 text-center">عملیات</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-md text-on-surface">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-4 max-w-xs truncate">حاصل عبارت جبری <span dir="ltr">2x + 5 = 15</span> برابر با چه مقداری برای x است؟</td>
+<td class="p-4">
+<div class="flex flex-col">
+<span class="font-label-md">هفتم</span>
+<span class="font-body-sm text-on-surface-variant">ریاضی</span>
+</div>
+</td>
+<td class="p-4">
+<span class="bg-primary-fixed text-on-primary-fixed px-2.5 py-1 rounded-full font-label-sm">چهارگزینه‌ای</span>
+</td>
+<td class="p-4">استاد محمدی</td>
+<td class="p-4 font-label-md">۲.۵</td>
+<td class="p-4 text-center">
+<div class="flex items-center justify-center gap-2">
+<button class="p-1.5 hover:bg-surface-container rounded text-on-surface-variant hover:text-secondary" title="مشاهده پیش‌نمایش"><span class="material-symbols-outlined text-lg">visibility</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded text-on-surface-variant hover:text-primary" title="ویرایش"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded text-on-surface-variant hover:text-error" title="حذف"><span class="material-symbols-outlined text-lg">delete</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-4 max-w-xs truncate">ساختار داخلی سلول گیاهی شامل چه ارگانل‌هایی است که در سلول جانوری وجود ندارد؟ نام ببرید.</td>
+<td class="p-4">
+<div class="flex flex-col">
+<span class="font-label-md">هشتم</span>
+<span class="font-body-sm text-on-surface-variant">علوم تجربی</span>
+</div>
+</td>
+<td class="p-4">
+<span class="bg-secondary-fixed text-on-secondary-fixed px-2.5 py-1 rounded-full font-label-sm">تشریحی</span>
+</td>
+<td class="p-4">دکتر اکبری</td>
+<td class="p-4 font-label-md">۴.۰</td>
+<td class="p-4 text-center">
+<div class="flex items-center justify-center gap-2">
+<button class="p-1.5 hover:bg-surface-container rounded text-on-surface-variant hover:text-secondary" title="مشاهده پیش‌نمایش"><span class="material-symbols-outlined text-lg">visibility</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded text-on-surface-variant hover:text-primary" title="ویرایش"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded text-on-surface-variant hover:text-error" title="حذف"><span class="material-symbols-outlined text-lg">delete</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-4 max-w-xs truncate">آیا مجموع زاویه‌های داخلی هر مثلث برابر با ۱۸۰ درجه است؟</td>
+<td class="p-4">
+<div class="flex flex-col">
+<span class="font-label-md">هفتم</span>
+<span class="font-body-sm text-on-surface-variant">ریاضی</span>
+</div>
+</td>
+<td class="p-4">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed px-2.5 py-1 rounded-full font-label-sm">صحیح/غلط</span>
+</td>
+<td class="p-4">استاد کریمی</td>
+<td class="p-4 font-label-md">۱.۰</td>
+<td class="p-4 text-center">
+<div class="flex items-center justify-center gap-2">
+<button class="p-1.5 hover:bg-surface-container rounded text-on-surface-variant hover:text-secondary" title="مشاهده پیش‌نمایش"><span class="material-symbols-outlined text-lg">visibility</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded text-on-surface-variant hover:text-primary" title="ویرایش"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded text-on-surface-variant hover:text-error" title="حذف"><span class="material-symbols-outlined text-lg">delete</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-4 max-w-xs truncate">نقش ضمیر در جمله «من کتاب را خواندم» چیست و چه نوع ضمیری است؟</td>
+<td class="p-4">
+<div class="flex flex-col">
+<span class="font-label-md">نهم</span>
+<span class="font-body-sm text-on-surface-variant">ادبیات فارسی</span>
+</div>
+</td>
+<td class="p-4">
+<span class="bg-surface-container-highest text-on-surface px-2.5 py-1 rounded-full font-label-sm">کوتاه‌پاسخ</span>
+</td>
+<td class="p-4">خانم رضایی</td>
+<td class="p-4 font-label-md">۲.۰</td>
+<td class="p-4 text-center">
+<div class="flex items-center justify-center gap-2">
+<button class="p-1.5 hover:bg-surface-container rounded text-on-surface-variant hover:text-secondary" title="مشاهده پیش‌نمایش"><span class="material-symbols-outlined text-lg">visibility</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded text-on-surface-variant hover:text-primary" title="ویرایش"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded text-on-surface-variant hover:text-error" title="حذف"><span class="material-symbols-outlined text-lg">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-4 flex items-center justify-between border-t border-outline-variant bg-surface-container-low">
+<span class="font-body-sm text-on-surface-variant">صفحه ۱ از ۷۲</span>
+<div class="flex items-center gap-1">
+<button class="px-3 py-1 rounded border border-outline-variant bg-surface text-on-surface font-label-md hover:bg-surface-container">قبلی</button>
+<button class="px-3 py-1 rounded bg-secondary text-on-secondary font-label-md">۱</button>
+<button class="px-3 py-1 rounded border border-outline-variant bg-surface text-on-surface font-label-md hover:bg-surface-container">۲</button>
+<button class="px-3 py-1 rounded border border-outline-variant bg-surface text-on-surface font-label-md hover:bg-surface-container">۳</button>
+<button class="px-3 py-1 rounded border border-outline-variant bg-surface text-on-surface font-label-md hover:bg-surface-container">بعدی</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Modal / Add Question Form Drawer (Hidden by default) -->
+<div class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden items-center justify-center p-4" id="questionModal">
+<div class="bg-surface w-full max-w-4xl max-h-[921px] rounded-xl shadow-xl flex flex-col overflow-hidden">
+<!-- Modal Header -->
+<div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant bg-surface-container-low">
+<h3 class="font-headline-md text-on-surface">افزودن سؤال جدید به بانک</h3>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="closeModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Body (Form) -->
+<div class="p-6 overflow-y-auto flex-1 flex flex-col gap-6">
+<!-- Row 1: Type, Grade, Subject -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-on-surface">نوع سؤال</label>
+<select class="rounded-lg border-outline-variant bg-surface-container-low text-on-surface py-2 px-3 font-body-md" id="qType" onchange="handleQuestionTypeChange()">
+<option value="mcq">چهارگزینه‌ای</option>
+<option value="descriptive">تشریحی</option>
+<option value="tf">صحیح / غلط</option>
+<option value="short">کوتاه‌پاسخ</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-on-surface">پایه تحصیلی</label>
+<select class="rounded-lg border-outline-variant bg-surface-container-low text-on-surface py-2 px-3 font-body-md">
+<option value="7">پایه هفتم</option>
+<option value="8">پایه هشتم</option>
+<option value="9">پایه نهم</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-on-surface">درس و مبحث</label>
+<select class="rounded-lg border-outline-variant bg-surface-container-low text-on-surface py-2 px-3 font-body-md">
+<option value="math-f1">ریاضی - فصل اول (راهبردهای حل مسئله)</option>
+<option value="math-f2">ریاضی - فصل دوم (عددهای صحیح)</option>
+<option value="science-f1">علوم - فصل اول (رشد و تکثیر)</option>
+</select>
+</div>
+</div>
+<!-- Row 2: Score & Difficulty -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-on-surface">بارم (نمره)</label>
+<input class="rounded-lg border-outline-variant bg-surface-container-low text-on-surface py-2 px-3 font-body-md" step="0.25" type="number" value="2.0"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-on-surface">سطح دشواری</label>
+<select class="rounded-lg border-outline-variant bg-surface-container-low text-on-surface py-2 px-3 font-body-md">
+<option value="normal">متوسط</option>
+<option value="easy">آسان</option>
+<option value="hard">سخت</option>
+</select>
+</div>
+</div>
+<!-- Row 3: Rich Text Editor Simulation for Question Text -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-on-surface">متن سؤال</label>
+<div class="border border-outline-variant rounded-lg overflow-hidden bg-surface-container-low">
+<!-- Toolbar -->
+<div class="flex items-center gap-1 p-2 bg-surface-container border-b border-outline-variant text-on-surface-variant">
+<button class="p-1.5 hover:bg-surface rounded" title="درج فرمول ریاضی" type="button"><span class="material-symbols-outlined text-lg">functions</span></button>
+<button class="p-1.5 hover:bg-surface rounded" title="درج تصویر" type="button"><span class="material-symbols-outlined text-lg">image</span></button>
+<span class="w-px h-5 bg-outline-variant mx-1"></span>
+<button class="p-1.5 hover:bg-surface rounded font-bold" type="button">ب</button>
+<button class="p-1.5 hover:bg-surface rounded italic" type="button">ای</button>
+<button class="p-1.5 hover:bg-surface rounded underline" type="button">ز</button>
+</div>
+<textarea class="w-full p-3 border-0 bg-transparent focus:ring-0 font-body-md text-on-surface" placeholder="متن سؤال خود را بنویسید..." rows="4"></textarea>
+</div>
+</div>
+<!-- Row 4: Options container for MCQ -->
+<div class="flex flex-col gap-3" id="mcqOptionsContainer">
+<label class="font-label-md text-on-surface">گزینه‌های پاسخ (چهارگزینه‌ای)</label>
+<div class="flex items-center gap-3">
+<input checked="" class="text-secondary focus:ring-secondary" name="correct_option" type="radio"/>
+<input class="flex-1 rounded-lg border-outline-variant bg-surface-container-low py-1.5 px-3 font-body-md text-on-surface" placeholder="گزینه ۱..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<input class="text-secondary focus:ring-secondary" name="correct_option" type="radio"/>
+<input class="flex-1 rounded-lg border-outline-variant bg-surface-container-low py-1.5 px-3 font-body-md text-on-surface" placeholder="گزینه ۲..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<input class="text-secondary focus:ring-secondary" name="correct_option" type="radio"/>
+<input class="flex-1 rounded-lg border-outline-variant bg-surface-container-low py-1.5 px-3 font-body-md text-on-surface" placeholder="گزینه ۳..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<input class="text-secondary focus:ring-secondary" name="correct_option" type="radio"/>
+<input class="flex-1 rounded-lg border-outline-variant bg-surface-container-low py-1.5 px-3 font-body-md text-on-surface" placeholder="گزینه ۴..." type="text"/>
+</div>
+</div>
+<!-- Row 5: Descriptive Answer Explanation -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-on-surface">پاسخ تشریحی و راهنمای تصحیح</label>
+<textarea class="rounded-lg border-outline-variant bg-surface-container-low text-on-surface p-3 font-body-md focus:border-secondary focus:ring-secondary" placeholder="توضیح کامل پاسخ برای نمایش به دبیر یا دانش‌آموز پس از آزمون..." rows="3"></textarea>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="flex items-center justify-end gap-3 px-6 py-4 border-t border-outline-variant bg-surface-container-low">
+<button class="px-4 py-2 rounded-lg font-label-lg border border-outline-variant text-on-surface hover:bg-surface-container transition-all" onclick="closeModal()">انصراف</button>
+<button class="px-4 py-2 rounded-lg font-label-lg bg-secondary text-on-secondary hover:bg-secondary-container transition-all shadow-sm" onclick="closeModal()">ذخیره سؤال در بانک</button>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container dark:bg-surface-container-high border-t border-outline-variant mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-gutter py-space-lg max-w-7xl mx-auto gap-4">
+<span class="font-headline-sm text-headline-sm text-primary dark:text-inverse-primary">آزمون‌یار</span>
+<div class="flex items-center gap-6">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-all duration-200 font-body-sm" href="#">قوانین و مقررات</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-all duration-200 font-body-sm" href="#">پشتیبانی</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-all duration-200 font-body-sm" href="#">درباره ما</a>
+</div>
+<p class="font-body-sm text-on-surface-variant">© 1403 آزمون‌یار. کلیه هک ها محفوظ است.</p>
+</div>
+</footer>
+<script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('translate-x-full');
+        }
+
+        function openModal() {
+            const modal = document.getElementById('questionModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('questionModal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        function handleQuestionTypeChange() {
+            const type = document.getElementById('qType').value;
+            const mcqContainer = document.getElementById('mcqOptionsContainer');
+            if (type === 'mcq') {
+                mcqContainer.style.display = 'flex';
+            } else {
+                mcqContainer.style.display = 'none';
+            }
+        }
+    </script>
+</body></html>
